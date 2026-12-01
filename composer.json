@@ -22,7 +22,7 @@
     "require": {
         "php": ">=8.5",
         "ext-sodium": "*",
-        "phil/paged-media": "^0.1@dev",
+        "phil/paged-media": "^0.1.2@dev",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2"
     },
@@ -39,7 +39,7 @@
         "symfony/filesystem": "^8.2",
         "symfony/framework-bundle": "^8.2",
         "symfony/http-client": "^8.2",
-        "symfony/http-client-contracts": "^3.6",
+        "symfony/http-client-contracts": "^3.8",
         "symfony/http-kernel": "^8.2",
         "symfony/messenger": "^8.2"
     },

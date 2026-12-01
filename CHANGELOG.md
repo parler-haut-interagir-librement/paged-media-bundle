@@ -4,9 +4,20 @@ All notable changes to `phil/paged-media-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-01
+
+### Changed
+
+- The development requirements ask for the latest minor of each dependency (`symfony/http-client-contracts` 3.8).
+
+### Security
+
+- Requires `phil/paged-media` 0.1.2-alpha, which puts a timeout on its calls to the vault, and no longer accepts the
+  vulnerable versions of its own dependencies; earlier versions are no longer accepted.
+
 ## 0.1.1-alpha - 2026-11-18
 
-The next version is 0.1.1-alpha: a kept job is readable by its owner alone from the moment it exists, and an open
+A kept job is readable by its owner alone from the moment it exists, and an open
 jobs directory is narrowed to its owner. See [The job store](doc/messenger.md#the-job-store).
 
 ### Added
