@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0b4b6a026d2461ec8675c0c43591bb054724a487d53b304963ec28d5410d3ce3 -->
+<!-- phil-dev source-sha256=b517684b16f8456ab12a2599b12671623060550cd010b966b16580b3b5775b0b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/paged-media-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-26
+
+### Modifié
+
+- La documentation demande Gotenberg 9.13.0 au moins : avant, un document piégé pouvait faire appeler au serveur des
+  adresses de son choix. Mettez votre serveur à jour.
+- Les dépendances de développement prennent `phil/ujo` 0.3, la version mineure publiée le 2026-12-18, et aucune plus
+  ancienne.
+- Les dépendances de développement acceptent `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi
+  que 0.3.
 
 ## 0.3.0-alpha - 2026-12-18
 

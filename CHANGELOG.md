@@ -6,6 +6,15 @@ All notable changes to `phil/paged-media-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-26
+
+### Changed
+
+- The documentation asks for Gotenberg 9.13.0 at least: before it, a crafted document could make the server call
+  addresses of its choice. Update your server.
+- The development requirements take `phil/ujo` 0.3, the minor version published on 2026-12-18, and no earlier one.
+- The development requirements accept `phil/ujo` 0.4, the minor version its main branch opens, as well as 0.3.
+
 ## 0.3.0-alpha - 2026-12-18
 
 ### Added
