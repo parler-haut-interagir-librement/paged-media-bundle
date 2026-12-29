@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b517684b16f8456ab12a2599b12671623060550cd010b966b16580b3b5775b0b -->
+<!-- phil-dev source-sha256=3c6cff1be8300c6f6b96f24f81ab46a2e975341fc2e2b9ce864478bc13208da6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/paged-media-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+### Ajouté
+
+- `notes.restart` : `chapter` fait recommencer les numéros des notes imprimées à chaque `header` de niveau 1,
+  `page-marker` à chaque marqueur de page. `document`, le réglage d'office, garde une seule numérotation, comme avant.
+  Le service `NoteResolver`, que l'autowiring donne à toute l'application, le suit.
+- Une seule liste à la fin du document, `Placement::EndOfDocument`, garde une seule numérotation quoi que dise
+  `notes.restart`, sinon deux de ses notes porteraient le même numéro.
+
+### Modifié
+
+- Refuse `phil/footnotes-sidenotes` avant la 0.2.0-alpha quand il est installé, qui n'a pas `withRestart()` ; les
+  exigences de développement prennent la même version.
 
 ## 0.3.1-alpha - 2026-12-26
 

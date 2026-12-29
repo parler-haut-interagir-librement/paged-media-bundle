@@ -6,6 +6,21 @@ All notable changes to `phil/paged-media-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+### Added
+
+- `notes.restart`: `chapter` starts the numbers of the printed notes again at each `header` of level 1, `page-marker` at
+  each page marker. `document`, the default, keeps one numbering, as before. The `NoteResolver` service follows it, which
+  autowiring gives to the whole application.
+- One list at the end of the document, `Placement::EndOfDocument`, keeps one numbering whatever `notes.restart` says, or
+  two of its notes would bear the same number.
+
+### Changed
+
+- Refuses `phil/footnotes-sidenotes` before 0.2.0-alpha when installed, which has no `withRestart()`; the development
+  requirements take the same version.
+
 ## 0.3.1-alpha - 2026-12-26
 
 ### Changed

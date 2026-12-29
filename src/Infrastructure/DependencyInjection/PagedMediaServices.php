@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Phil\PagedMediaBundle\Infrastructure\DependencyInjection;
 
+use Phil\FootnotesSidenotes\NoteOptions;
 use Phil\FootnotesSidenotes\NoteResolver;
+use Phil\FootnotesSidenotes\Restart;
 use Phil\PagedMedia\Gotenberg\BasicAuth;
 use Phil\PagedMedia\Gotenberg\Gotenberg;
 use Phil\PagedMedia\Gotenberg\Signing\CertificateSource;
@@ -60,7 +62,7 @@ final class PagedMediaServices
      * @param array{directory: string, tighten_open_directory: bool, remove_failed: bool, cache_pool: ?string, lifetime: ?int}                                                                                                                                                                                                                        $jobs
      * @param array{enabled: bool, font: ?string, bold_font: ?string}                                                                                                                                                                                                                                                                                 $templates
      */
-    public static function register(ContainerBuilder $container, array $gotenberg, array $signing, array $storage, array $jobs, array $templates = ['enabled' => true, 'font' => null, 'bold_font' => null]): void
+    public static function register(ContainerBuilder $container, array $gotenberg, array $signing, array $storage, array $jobs, array $templates = ['enabled' => true, 'font' => null, 'bold_font' => null], string $notesRestart = 'document'): void
     {
         $container->register(DocumentTemplates::class, DocumentTemplates::class)
             ->setArguments([new TaggedIteratorArgument(self::TEMPLATE_TAG, 'name')]);
@@ -102,7 +104,8 @@ final class PagedMediaServices
             ->setPublic(true);
 
         if (class_exists(NoteResolver::class)) {
-            $container->register(NoteResolver::class, NoteResolver::class);
+            $container->register(NoteResolver::class, NoteResolver::class)
+                ->setArguments([new Definition(NoteOptions::class, [Restart::from($notesRestart)])]);
             $container->register(PrintedNotes::class, PrintedNotes::class)
                 ->setArguments([new Reference(NoteResolver::class), new Definition(HtmlRenderer::class)->setFactory([HtmlRenderer::class, 'default'])])
                 ->setPublic(true);
